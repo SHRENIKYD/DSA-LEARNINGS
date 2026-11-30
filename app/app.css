@@ -23,11 +23,9 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-/* Keep native-shell theme switching consistent with the website. */
+/* Theme changes fade the whole screen once (View Transitions); see ThemeMotion in src/journey.js. */
 @media (prefers-reduced-motion:no-preference){
-  :root.theme-changing,:root.theme-changing *,:root.theme-changing *::before,:root.theme-changing *::after{
-    transition:background-color 300ms ease,color 300ms ease,border-color 300ms ease,box-shadow 300ms ease,fill 300ms ease,stroke 300ms ease!important;
-  }
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:280ms;animation-timing-function:ease}
 }
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -133,6 +131,8 @@ p{margin:0}
 .tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border2);background:var(--bar);padding:6px calc(var(--sr) + 4px) calc(var(--sb) + 8px) calc(var(--sl) + 4px)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;font-size:11.5px;font-weight:700;color:var(--muted);border-radius:14px}
 .tabbar a b{display:grid;place-items:center;width:44px;height:28px;border-radius:999px;transition:background .2s}
+.tabbar a img.tablogo{width:24px;height:24px;border-radius:7px;object-fit:cover;display:block;opacity:.72;transition:opacity .2s}
+.tabbar a.on img.tablogo{opacity:1}
 .tabbar a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a.on{color:var(--accent-fg)}
 .tabbar a.on b{background:var(--accent-soft)}

@@ -1,20 +1,18 @@
 // Only explicit theme changes animate; startup and background synchronization stay immediate.
 var ThemeMotion = (function () {
-  var timer;
-  function apply(t, animate) {
+  // The whole screen fades once (View Transitions) instead of every element animating on its own, which looked uneven on long pages.
+  // Where View Transitions are missing the theme simply switches. `done` runs after the theme attribute is set.
+  function apply(t, animate, done) {
     var root = document.documentElement;
-    if (root.getAttribute('data-theme') === t) return;
+    if (root.getAttribute('data-theme') === t) { if (done) done(); return; }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var motion = true;
     try { var p = JSON.parse(localStorage.getItem('imastery.play')); motion = !p || !p.settings || p.settings.motion !== false; } catch (e) { }
-    clearTimeout(timer);
-    root.classList.remove('theme-changing');
-    if (animate && !reduced && motion) {
-      root.classList.add('theme-changing');
-      void root.offsetWidth; // Commit the old palette before changing its variables.
-      timer = setTimeout(function () { root.classList.remove('theme-changing'); }, 350);
+    var change = function () { root.setAttribute('data-theme', t); if (done) done(); };
+    if (animate && !reduced && motion && typeof document.startViewTransition === 'function') {
+      try { document.startViewTransition(change); return; } catch (e) { }
     }
-    root.setAttribute('data-theme', t);
+    change();
   }
   return { apply: apply };
 })();
@@ -173,7 +171,7 @@ var Journey = (function () {
     var tb = document.getElementById('themeBtn');
     if (opts.theme && tb) {
       var label = function () { var d = document.documentElement.getAttribute('data-theme') !== 'light'; tb.innerHTML = d ? themeIcon('sun') : themeIcon('moon'); tb.setAttribute('aria-label', d ? 'Switch to daylight map' : 'Switch to night map'); tb.title = tb.getAttribute('aria-label'); };
-      tb.addEventListener('click', function () { var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; set('imastery.theme', t); ThemeMotion.apply(t, true); label(); window.dispatchEvent(new Event('imastery:theme')); });
+      tb.addEventListener('click', function () { var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; set('imastery.theme', t); ThemeMotion.apply(t, true, function () { label(); window.dispatchEvent(new Event('imastery:theme')); }); });
       window.addEventListener('pageshow', label); window.addEventListener('storage', label); window.addEventListener('imastery:theme', label);
       label();
     }
@@ -284,7 +282,7 @@ var Journey = (function () {
     }
     var th = document.getElementById('pTheme');
     var syncTh = function () { th.checked = document.documentElement.getAttribute('data-theme') === 'light'; };
-    th.addEventListener('change', function () { var t = th.checked ? 'light' : 'dark'; set('imastery.theme', t); ThemeMotion.apply(t, true); window.dispatchEvent(new Event('imastery:theme')); });
+    th.addEventListener('change', function () { var t = th.checked ? 'light' : 'dark'; set('imastery.theme', t); ThemeMotion.apply(t, true, function () { window.dispatchEvent(new Event('imastery:theme')); }); });
     window.addEventListener('pageshow', syncTh); window.addEventListener('imastery:theme', syncTh); window.addEventListener('storage', function () { syncTh(); draw(); });
     syncTh();
     var ds = document.getElementById('pDest');
