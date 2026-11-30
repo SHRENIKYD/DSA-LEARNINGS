@@ -1,20 +1,18 @@
 // Only explicit theme changes animate; startup and background synchronization stay immediate.
 var ThemeMotion = (function () {
-  var timer;
-  function apply(t, animate) {
+  // The whole screen fades once (View Transitions) instead of every element animating on its own, which looked uneven on long pages.
+  // Where View Transitions are missing the theme simply switches. `done` runs after the theme attribute is set.
+  function apply(t, animate, done) {
     var root = document.documentElement;
-    if (root.getAttribute('data-theme') === t) return;
+    if (root.getAttribute('data-theme') === t) { if (done) done(); return; }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var motion = true;
     try { var p = JSON.parse(localStorage.getItem('imastery.play')); motion = !p || !p.settings || p.settings.motion !== false; } catch (e) { }
-    clearTimeout(timer);
-    root.classList.remove('theme-changing');
-    if (animate && !reduced && motion) {
-      root.classList.add('theme-changing');
-      void root.offsetWidth; // Commit the old palette before changing its variables.
-      timer = setTimeout(function () { root.classList.remove('theme-changing'); }, 350);
+    var change = function () { root.setAttribute('data-theme', t); if (done) done(); };
+    if (animate && !reduced && motion && typeof document.startViewTransition === 'function') {
+      try { document.startViewTransition(change); return; } catch (e) { }
     }
-    root.setAttribute('data-theme', t);
+    change();
   }
   return { apply: apply };
 })();
@@ -63,6 +61,7 @@ var Journey = (function () {
     scroll: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M7 4a2 2 0 0 0-2 2v2h4"/><path d="M7 4a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2"/><path d="M12 9h4.5M12 13h4.5"/>'
   };
   function icon(name, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[name] || ICON.compass) + '</svg>'; }
+  var LOGO = '<img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">';
 
   /* ---------- progress ---------- */
   function mods() {
@@ -172,7 +171,7 @@ var Journey = (function () {
     var tb = document.getElementById('themeBtn');
     if (opts.theme && tb) {
       var label = function () { var d = document.documentElement.getAttribute('data-theme') !== 'light'; tb.innerHTML = d ? themeIcon('sun') : themeIcon('moon'); tb.setAttribute('aria-label', d ? 'Switch to daylight map' : 'Switch to night map'); tb.title = tb.getAttribute('aria-label'); };
-      tb.addEventListener('click', function () { var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; set('imastery.theme', t); ThemeMotion.apply(t, true); label(); window.dispatchEvent(new Event('imastery:theme')); });
+      tb.addEventListener('click', function () { var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; set('imastery.theme', t); ThemeMotion.apply(t, true, function () { label(); window.dispatchEvent(new Event('imastery:theme')); }); });
       window.addEventListener('pageshow', label); window.addEventListener('storage', label); window.addEventListener('imastery:theme', label);
       label();
     }
@@ -182,7 +181,7 @@ var Journey = (function () {
         var u = window.Auth && Auth.enabled ? Auth.user() : null;
         var localPic = null; try { localPic = localStorage.getItem('imastery.avatar'); } catch (e) { }
         var localOk = typeof localPic === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(localPic) && localPic.length < 60000;
-        av.innerHTML = (window.Auth && Auth.avatarHtml ? Auth.avatarHtml(icon('compass')) : (localOk ? '<img src="' + esc(localPic) + '" alt="">' : '')) || icon('compass');
+        av.innerHTML = (window.Auth && Auth.avatarHtml ? Auth.avatarHtml(LOGO) : (localOk ? '<img src="' + esc(localPic) + '" alt="">' : '')) || LOGO;
         av.setAttribute('aria-label', u ? 'Your passport (' + (u.email || 'signed in') + ')' : 'Your passport');
       };
       if (window.Auth && Auth.on) Auth.on(function (k) { if (k === 'user') draw(); });
@@ -255,14 +254,14 @@ var Journey = (function () {
       document.querySelectorAll('.pp-main > section:not(#pHead):not(#pRoute), .pp-side').forEach(function (el) { el.hidden = guest; });
       if (guest) {
         document.getElementById('pRoute').hidden = true;
-        document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + icon('compass') + '</span></div>' +
+        document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + LOGO + '</span></div>' +
           '<div class="pp-who"><span class="kicker">Traveller\'s passport</span><b>Sign in to open your passport</b><span>Your stamps, route progress and profile photo are kept with your account and follow you to every device.</span>' +
           '<a class="btn pp-signin" href="login.html?next=passport.html">' + icon('compass') + ' Sign in</a></div>';
         return;
       }
       var hasPhoto = !!(window.Auth && Auth.avatarSrc && Auth.avatarSrc());
       var cam = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
-      document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + ((window.Auth && Auth.avatarHtml ? Auth.avatarHtml(icon('compass')) : '') || icon('compass')) + '</span>' +
+      document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + ((window.Auth && Auth.avatarHtml ? Auth.avatarHtml(LOGO) : '') || LOGO) + '</span>' +
         (window.Auth && Auth.avatarSheet ? '<button type="button" class="pp-cam" id="pAvBtn" aria-label="' + (hasPhoto ? 'Change your profile picture' : 'Add a profile picture') + '">' + cam + '</button>' : '') + '</div>' +
         '<div class="pp-who"><span class="kicker">Traveller\'s passport</span><b>' + esc(who) + '</b><span>' + (u ? 'Your journey is synced to every device you sign in on.' : 'Progress is saved in this browser. Sign in to keep it on every device.') + '</span></div>' +
         '<div class="pp-nums"><div><b>' + got + '</b><span>stamps</span></div><div><b>' + s.places + '</b><span>places cleared</span></div><div><b>' + s.topics.toLocaleString('en-US') + '</b><span>landmarks</span></div></div>';
@@ -283,7 +282,7 @@ var Journey = (function () {
     }
     var th = document.getElementById('pTheme');
     var syncTh = function () { th.checked = document.documentElement.getAttribute('data-theme') === 'light'; };
-    th.addEventListener('change', function () { var t = th.checked ? 'light' : 'dark'; set('imastery.theme', t); ThemeMotion.apply(t, true); window.dispatchEvent(new Event('imastery:theme')); });
+    th.addEventListener('change', function () { var t = th.checked ? 'light' : 'dark'; set('imastery.theme', t); ThemeMotion.apply(t, true, function () { window.dispatchEvent(new Event('imastery:theme')); }); });
     window.addEventListener('pageshow', syncTh); window.addEventListener('imastery:theme', syncTh); window.addEventListener('storage', function () { syncTh(); draw(); });
     syncTh();
     var ds = document.getElementById('pDest');

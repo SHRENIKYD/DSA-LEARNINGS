@@ -4,6 +4,12 @@ From 1.10.1 each website release, whether it brings fixes or features, raises th
 
 From 1.7.0 the website and the mobile app have separate versions. This file is the website's: its version is `version` in `package.json`, it is shown in the home page footer, and the Pages workflow tags each new one as `web-vX.Y.Z` on `main`. The app's version is `appVersion` in `package.json`, with its own history in [CHANGELOG-APP.md](CHANGELOG-APP.md). Up to 1.6.1 both shared one version, tagged `vX.Y.Z`.
 
+## [1.10.52] — 2026-11-30 · The app logo replaces the compass in the header and on the passport
+
+### Changed
+- **Switching between dark and light mode now fades the whole screen smoothly** instead of parts changing at different speeds (it switches instantly where the browser cannot do this).
+- **The Interview Mastery logo now replaces the compass icons:** the brand mark at the top left, the account button at the top right (when no profile photo is set), and the large circle on the Traveller's Passport page.
+
 ## [1.10.51] — 2026-11-29 · Five more lesson videos and a replacement
 
 ### Added
