@@ -421,3 +421,12 @@ p{margin:0}
 .g-choices.tf .b3{font-size:1.15rem;padding:18px 10px}
 .g-choices.odd{grid-template-columns:1fr 1fr}
 .g-choices.odd .b3{min-height:72px;white-space:normal}
+
+/* Quick tour and help */
+.tour{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 20px calc(var(--sb) + 24px);max-width:420px;margin:0 auto}
+.tour h1{margin:4px 0 0;font-size:28px;line-height:1.2}.tour p{margin:0 0 10px;line-height:1.6;color:var(--muted)}
+.tour .b3{width:100%}.tour-ic{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--accent-soft);font-size:54px;margin-top:6px}
+.tourdots{display:flex;gap:8px;justify-content:center;margin-bottom:6px}.tourdots i{width:8px;height:8px;border-radius:50%;background:var(--border2)}.tourdots i.on{width:22px;border-radius:999px;background:var(--accent-fg)}
+.faq details.set{display:block;padding:0}.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 14px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--muted);font-weight:400;font-size:20px}.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 14px 14px;line-height:1.6;color:var(--muted);font-weight:400}

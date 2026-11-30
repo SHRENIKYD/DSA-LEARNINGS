@@ -20,7 +20,12 @@ for (const f of ['progress-map.js', 'paths-data.js']) vm.runInContext(fs.readFil
 vm.runInContext(fs.readFileSync(path.join(root, 'app/app.js'), 'utf8'), ctx, { filename: 'app/app.js' });
 assert.match(nodes['#app'].innerHTML, /LET’S EXPLORE/, 'new travellers see onboarding');
 nodes['#beginJourney'].events.click(); events.hashchange(); assert.match(nodes['#app'].innerHTML, /What are you aiming for/, 'after the welcome, a first-time traveller sees the 3-step onboarding'); assert.equal(JSON.parse(storage['imastery.welcomed']), true);
-nodes['#obSkip'].events.click(); assert.match(nodes['#app'].innerHTML, /Explore islands/, 'skipping onboarding lands in Explore all'); assert.equal(JSON.parse(storage['imastery.route']).onboarded, true); assert.equal(ctx.Learn.mode(), 'all');
+nodes['#obSkip'].events.click(); events.hashchange(); assert.match(nodes['#app'].innerHTML, /Quick tour/, 'a first-time traveller sees the quick tour after setup'); assert.match(nodes['#app'].innerHTML, /Pick your path/); assert.doesNotMatch(nodes['#app'].innerHTML, /class="tabbar"/, 'the tour has no tab bar');
+nodes['#tourNext'].events.click(); events.hashchange(); assert.match(nodes['#app'].innerHTML, /Explore the world/); assert.match(nodes['#app'].innerHTML, /id="tourBack"/); nodes['#tourBack'].events.click(); events.hashchange(); assert.match(nodes['#app'].innerHTML, /Pick your path/);
+ctx.location.hash = '#tour/4'; events.hashchange(); assert.match(nodes['#app'].innerHTML, /START LEARNING/); assert.doesNotMatch(nodes['#app'].innerHTML, /SKIP THE TOUR/, 'the last step has no skip');
+ctx.location.hash = '#tour/0'; events.hashchange(); nodes['#tourSkip'].events.click(); assert.equal(JSON.parse(storage['imastery.toured']), true, 'skipping marks the tour as seen'); events.hashchange(); assert.match(nodes['#app'].innerHTML, /Explore islands/, 'skipping the tour lands in Explore all');
+ctx.location.hash = '#home'; events.hashchange(); assert.doesNotMatch(nodes['#app'].innerHTML, /Quick tour/, 'the tour is shown only once');
+assert.match(nodes['#app'].innerHTML, /Explore islands/, 'skipping onboarding lands in Explore all'); assert.equal(JSON.parse(storage['imastery.route']).onboarded, true); assert.equal(ctx.Learn.mode(), 'all');
 function go(hash) { ctx.location.hash = hash; events.hashchange(); return nodes['#app'].innerHTML; }
 assert.equal((go('#world').match(/class="floating-island/g) || []).length, 7);
 assert.match(go('#world/peaks'), /Design Peaks/); assert.match(nodes['#app'].innerHTML, /#map\/lld/);
@@ -32,7 +37,8 @@ assert.match(go('#expedition'), /Today’s expedition/);
 assert.match(go('#progress'), /Your journey so far/);
 assert.match(go('#play'), /73 games/);
 assert.match(go('#badges'), /Open your stamp passport/);
-assert.match(go('#me'), /Check for updates/); assert.match(nodes['#app'].innerHTML, /Your progress/);
+assert.match(go('#me'), /Check for updates/); assert.match(nodes['#app'].innerHTML, /Help and FAQ/); assert.match(nodes['#app'].innerHTML, /Replay the quick tour/);
+assert.match(go('#help'), /Help and FAQ/); assert.equal((nodes['#app'].innerHTML.match(/<details class="set faqi">/g) || []).length, 7); assert.match(nodes['#app'].innerHTML, /Does it work offline\?/); assert.match(nodes['#app'].innerHTML, /href="#tour\/0"/); assert.match(nodes['#app'].innerHTML, /Your progress/);
 // Route screen: pickers, schedule, study next, stages and project checklists, all drawn from Learn and PATHS.
 assert.match(go('#home'), /href="#route"/, 'home route card opens the app route screen, not the website page');
 assert.doesNotMatch(nodes['#app'].innerHTML, /href="route\.html"/);
@@ -83,12 +89,13 @@ storage['imastery.done'] = JSON.stringify({ 'dsa01-t0': true }); // A lesson tic
 assert.match(go('#passport'), /1 of 17 collected/);
 /* ---------- personalized navigation ---------- */
 const L = ctx.Learn, TR = ctx.TRACKS, J = ctx.Journey;
-const reset = (route, done) => { for (const k of Object.keys(storage)) if (k !== 'imastery.welcomed' && k !== 'imastery.play') delete storage[k]; if (route) storage['imastery.route'] = JSON.stringify(route); storage['imastery.done'] = JSON.stringify(done || {}); };
+const reset = (route, done) => { for (const k of Object.keys(storage)) if (k !== 'imastery.welcomed' && k !== 'imastery.play') delete storage[k]; if (route) storage['imastery.route'] = JSON.stringify(route); storage['imastery.done'] = JSON.stringify(done || {}); storage['imastery.toured'] = 'true'; };  // the quick tour has its own test above
 const norm = h => h.replace(/stp\d+/g, 'stp').replace(/seed="\d+"/g, 'seed=""');
 const stripNav = h => norm(h).replace(/<div class="navbar" data-nav>.*?<\/div><\/div>/g, '').replace(/<section class="card pathsw" data-nav.*?<\/section>/g, '');
 const modeBtns = []; ctx.document.querySelectorAll = sel => { if (sel !== '[data-nav] [data-mode]') return []; modeBtns.length = 0; ['path', 'all'].forEach(m => { const b = { m, events: {}, getAttribute: k => k === 'data-mode' ? m : null, addEventListener(k, f) { this.events[k] = f; }, focus() {} }; modeBtns.push(b); }); return modeBtns; };
 // Banner: users without a chosen path stay in Explore all, see a dismissible banner, and the screens equal today's.
 reset(null, { 'dsa01-t0': 1 });
+delete storage['imastery.toured']; assert.doesNotMatch(go('#home'), /Quick tour/, 'a returning learner with progress is not shown the tour'); assert.equal(JSON.parse(storage['imastery.toured']), true);
 let hm = go('#home'); assert.doesNotMatch(hm, /What are you aiming for/, 'existing users with progress are not forced through onboarding');
 assert.match(hm, /Pick a path/); assert.match(hm, /href="#onboard"/); assert.equal(L.mode(), 'all');
 nodes['#navDismiss'].events.click(); assert.equal(JSON.parse(storage['imastery.navBanner']), true); assert.doesNotMatch(nodes['#app'].innerHTML, /Pick a path/);
