@@ -4293,6 +4293,72 @@
       "basis": "A mock tech-lead behavioral interview showing how leadership answers sound; the lesson adds a STAR story bank.",
       "evidenceUrl": "https://www.youtube.com/watch?v=EcaxGJc5e9c",
       "playbackVerified": false
+    },
+    {
+      "topic": "ai01-t5",
+      "concept": "Limits, Hallucinations, Myths and When NOT to Use ML",
+      "action": "added",
+      "previousId": null,
+      "id": "awLAenCsrlg",
+      "source": "https://www.youtube.com/watch?v=awLAenCsrlg",
+      "basis": "Explains why AI models confidently make things up (hallucinations); covers part of this lesson, which adds the limits, myths and when not to use ML.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=awLAenCsrlg",
+      "playbackVerified": false
+    },
+    {
+      "topic": "beh08-t3",
+      "concept": "Decisions, Trade-offs and Results With Numbers",
+      "action": "added",
+      "previousId": null,
+      "id": "V3Cw0cYEcdw",
+      "source": "https://www.youtube.com/watch?v=V3Cw0cYEcdw",
+      "basis": "A talk on making trade-offs in software engineering; the lesson adds how to present decisions and results with numbers in an interview answer.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=V3Cw0cYEcdw",
+      "playbackVerified": false
+    },
+    {
+      "topic": "csharp12-t7",
+      "concept": "String Interning and the Classic .NET Performance Traps",
+      "action": "added",
+      "previousId": null,
+      "id": "bJhEdOIc1a0",
+      "source": "https://www.youtube.com/watch?v=bJhEdOIc1a0",
+      "basis": "Explains C# string interning and pooling for memory efficiency; the lesson adds the other classic .NET performance traps.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=bJhEdOIc1a0",
+      "playbackVerified": false
+    },
+    {
+      "topic": "lld09-t5",
+      "concept": "Production-Grade State Machines: Table-Driven Engines, Thread-Safe Transitions, Persistence and Testing",
+      "action": "added",
+      "previousId": null,
+      "id": "VIzWKPRG9lo",
+      "source": "https://www.youtube.com/watch?v=VIzWKPRG9lo",
+      "basis": "Implements a state machine with the State pattern (vending machine); the lesson adds table-driven engines, thread-safe transitions, persistence and testing.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=VIzWKPRG9lo",
+      "playbackVerified": false
+    },
+    {
+      "topic": "tl08-t3",
+      "concept": "Evaluation, Cost, Latency and Safety",
+      "action": "added",
+      "previousId": null,
+      "id": "soropdkWaBc",
+      "source": "https://www.youtube.com/watch?v=soropdkWaBc",
+      "basis": "Compares LLM quality, latency and cost with a Pareto frontier in Python; the lesson adds safety evaluation.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=soropdkWaBc",
+      "playbackVerified": false
+    },
+    {
+      "topic": "lld03-t5",
+      "concept": "Naming & Small Functions (code that reads like a story)",
+      "action": "replaced",
+      "previousId": "NgPcXyNFRIc",
+      "id": "FaqoqtvVs1w",
+      "source": "https://www.youtube.com/watch?v=FaqoqtvVs1w",
+      "basis": "Replaces a video that was no longer available. Covers naming variables, functions and classes; small functions only partly.",
+      "evidenceUrl": "https://www.youtube.com/watch?v=FaqoqtvVs1w",
+      "playbackVerified": false
     }
   ]
 }

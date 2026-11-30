@@ -1,7 +1,7 @@
 {
   "name": "interview-mastery",
-  "version": "1.10.50",
-  "appVersion": "1.11.50",
+  "version": "1.10.51",
+  "appVersion": "1.11.51",
   "private": true,
   "description": "Beginner-to-expert interview prep: 13 tracks with visualizers, practice and progress sync.",
   "repository": "github:SHRENIKYD/DSA-LEARNINGS",
@@ -15,6 +15,7 @@
     "version:sync": "node tools/version-sync.js",
     "release": "node tools/release.js",
     "test:updates": "node tools/update-test.js",
+    "test:exit": "node tools/exit-test.js",
     "test:fun": "node tools/fun-test.js",
     "test:app": "node tools/app-navigation-test.js",
     "test:videos": "node tools/video-test.js"

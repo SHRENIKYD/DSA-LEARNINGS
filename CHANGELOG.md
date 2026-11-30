@@ -4,6 +4,14 @@ From 1.10.1 each website release, whether it brings fixes or features, raises th
 
 From 1.7.0 the website and the mobile app have separate versions. This file is the website's: its version is `version` in `package.json`, it is shown in the home page footer, and the Pages workflow tags each new one as `web-vX.Y.Z` on `main`. The app's version is `appVersion` in `package.json`, with its own history in [CHANGELOG-APP.md](CHANGELOG-APP.md). Up to 1.6.1 both shared one version, tagged `vX.Y.Z`.
 
+## [1.10.51] — 2026-11-29 · Five more lesson videos and a replacement
+
+### Added
+- **Lesson videos for 5 more topics:** AI hallucinations, C# string interning, the State pattern in a state machine, trade-offs in software engineering, and evaluating LLM quality, latency and cost. Each video covers part of its lesson; the note under it says what the lesson adds.
+
+### Fixed
+- **The video for "Naming & Small Functions" was no longer available** and has been replaced. 2,225 of 2,228 topics now have a playable "Watch it explained" video; 3 are still being searched for a good match.
+
 ## [1.10.50] — 2026-11-27 · Seven more lesson videos
 
 ### Added

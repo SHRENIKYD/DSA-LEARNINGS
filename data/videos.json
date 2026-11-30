@@ -38,9 +38,14 @@
   },
   "ai01-t5": {
    "t": "Limits, Hallucinations, Myths and When NOT to Use ML",
-   "id": null,
-   "at": "2026-11-28",
-   "broadAt": "2026-11-26"
+   "id": "awLAenCsrlg",
+   "title": "AI Hallucination Explained: Why AI Confidently Makes Things Up",
+   "channel": "Dr. Daniel Downs | Digital Futures Education",
+   "secs": 0,
+   "curated": true,
+   "reviewedAt": "2026-11-29",
+   "note": "Explains why AI models confidently make things up (hallucinations); covers part of this lesson, which adds the limits, myths and when not to use ML.",
+   "available": true
   },
   "ai02-t0": {
    "t": "Chat Assistants vs Coding Assistants",
@@ -3782,9 +3787,14 @@
   },
   "beh08-t3": {
    "t": "Decisions, Trade-offs and Results With Numbers",
-   "id": null,
-   "at": "2026-11-28",
-   "broadAt": "2026-11-26"
+   "id": "V3Cw0cYEcdw",
+   "title": "Making Smart Trade-Offs in Software Engineering",
+   "channel": "Dev Interrupted",
+   "secs": 0,
+   "curated": true,
+   "reviewedAt": "2026-11-29",
+   "note": "A talk on making trade-offs in software engineering; the lesson adds how to present decisions and results with numbers in an interview answer.",
+   "available": true
   },
   "beh08-t4": {
    "t": "Handling Drill-Down Questions",
@@ -6283,9 +6293,14 @@
   },
   "csharp12-t7": {
    "t": "String Interning and the Classic .NET Performance Traps",
-   "id": null,
-   "at": "2026-11-26",
-   "broadAt": "2026-11-26"
+   "id": "bJhEdOIc1a0",
+   "title": "Unlock Memory Efficiency in C#: String Interning and Pooling Explained",
+   "channel": "Feeding Dot net",
+   "secs": 0,
+   "curated": true,
+   "reviewedAt": "2026-11-29",
+   "note": "Explains C# string interning and pooling for memory efficiency; the lesson adds the other classic .NET performance traps.",
+   "available": true
   },
   "csharp13-t0": {
    "t": "Immutability Patterns: Records, init, Immutable and Frozen Collections",
@@ -21672,7 +21687,7 @@
   },
   "lld03-t5": {
    "t": "Naming & Small Functions (code that reads like a story)",
-   "id": "NgPcXyNFRIc",
+   "id": "FaqoqtvVs1w",
    "byLang": {
     "cpp": {
      "id": "6SnxFx9aRps",
@@ -21705,15 +21720,25 @@
      "secs": 734
     }
    },
-   "title": "Clean Code Tutorial: How to Name Variables, Functions and Classes - Beginner Friendly",
-   "channel": "Seho Lim",
+   "title": "✅ Clean Code: Best Practices for Naming Variables, Functions and Classes",
+   "channel": "LeCoding",
    "secs": 0,
    "curated": true,
-   "reviewedAt": "2026-11-15",
+   "reviewedAt": "2026-11-29",
    "note": "Naming variables, functions and classes per Clean Code; small functions only partly covered.",
-   "available": false,
+   "available": true,
    "availabilityCheckedAt": "2026-11-30T02:47:04.341Z",
-   "searchedAt": "2026-11-17"
+   "searchedAt": "2026-11-17",
+   "was": {
+    "id": "NgPcXyNFRIc",
+    "title": "Clean Code Tutorial: How to Name Variables, Functions and Classes - Beginner Friendly",
+    "channel": "Seho Lim",
+    "secs": 0,
+    "curated": true,
+    "reviewedAt": "2026-11-15",
+    "note": "Naming variables, functions and classes per Clean Code; small functions only partly covered.",
+    "replacedAt": "2026-11-29"
+   }
   },
   "lld03-t6": {
    "t": "Code Smells & Safe Refactoring (spot it, name it, fix it in small steps)",
@@ -23098,8 +23123,7 @@
   },
   "lld09-t5": {
    "t": "Production-Grade State Machines: Table-Driven Engines, Thread-Safe Transitions, Persistence and Testing",
-   "id": null,
-   "at": "2026-11-28",
+   "id": "VIzWKPRG9lo",
    "byLang": {
     "cpp": {
      "id": null,
@@ -23122,7 +23146,13 @@
      "at": "2026-11-29"
     }
    },
-   "broadAt": "2026-11-26"
+   "title": "State Design Pattern Applied: Vending Machine Implementation",
+   "channel": "Ram N Java",
+   "secs": 0,
+   "curated": true,
+   "reviewedAt": "2026-11-29",
+   "note": "Implements a state machine with the State pattern (vending machine); the lesson adds table-driven engines, thread-safe transitions, persistence and testing.",
+   "available": true
   },
   "lld10-t0": {
    "t": "Thread-Safe Design: Races, Invariants & the Three Cures",
@@ -26101,9 +26131,14 @@
   },
   "tl08-t3": {
    "t": "Evaluation, Cost, Latency and Safety",
-   "id": null,
-   "at": "2026-11-26",
-   "broadAt": "2026-11-26"
+   "id": "soropdkWaBc",
+   "title": "Pareto Frontier for LLM Evals in Python: Balance Quality, Latency, and Cost",
+   "channel": "Professor Py: AI Engineering",
+   "secs": 0,
+   "curated": true,
+   "reviewedAt": "2026-11-29",
+   "note": "Compares LLM quality, latency and cost with a Pareto frontier in Python; the lesson adds safety evaluation.",
+   "available": true
   },
   "tl08-t4": {
    "t": "Calling AI Services from .NET and Leading with AI-Assisted Development",
