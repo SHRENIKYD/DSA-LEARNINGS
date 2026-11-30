@@ -28,6 +28,7 @@ jobs:
           node tools/build.js site
           node tools/play-test.js
           node tools/update-test.js
+          node tools/exit-test.js
           node tools/icon-test.js
           node tools/fun-test.js
           node tools/app-navigation-test.js
