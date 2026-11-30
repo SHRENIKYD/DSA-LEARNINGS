@@ -223,6 +223,8 @@ hash.update(configJs);
 try { hash.update(rd('data/videos.json')); } catch (e) { }
 hash.update(rd('src/video.js'));
 const V = hash.digest('hex').slice(0, 10);
+// The app logo shown in the header and on the passport (tools/sw-build.js copies the same file for the home-screen icons).
+fs.mkdirSync(path.join(out, 'icons'), { recursive: true }); fs.copyFileSync(path.join(root, 'app/icon.png'), path.join(out, 'icons', 'icon-192.png'));
 for (const f of ASSETS) fs.writeFileSync(path.join(out, 'assets', f), f.endsWith('.css') ? minCss(rd('src/' + f)) : minJs(rd('src/' + f), 'src/' + f));
 // Read aloud on the website's lesson pages: the app's speech and player, plus a Listen button (src/listen.js).
 for (const f of ['speech.js', 'reader.js']) fs.writeFileSync(path.join(out, 'assets', f), minJs(rd('app/' + f), 'app/' + f));
@@ -253,7 +255,7 @@ const IC = (d) => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d 
 function jbar(o) {
   return '<header class="jbar"><div class="jbar-in">' +
     (o.menu ? '<button id="menuBtn" class="jbtn jmenu" type="button" aria-label="Open the list of places" aria-controls="sidebar" aria-expanded="false">' + IC('<path d="M4 7h16M4 12h16M4 17h10"/>') + '</button>' : '') +
-    '<a class="jbrand" href="index.html"><svg class="jlogo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Interview Mastery</span></a>' +
+    '<a class="jbrand" href="index.html"><img class="jlogo" src="icons/icon-192.png" alt="" width="34" height="34"><span>Interview Mastery</span></a>' +
     '<nav class="jnav" aria-label="Main"><a href="index.html" data-page="home">' + IC('<path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/>') + '<span>World map</span></a>' +
     '<a href="today.html" data-page="today">' + IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>') + '<span>Today</span></a>' +
     '<a href="route.html" data-page="route">' + IC('<path d="M5 21V4h11l-2 4 2 4H5"/>') + '<span>Your route</span></a>' +

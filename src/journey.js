@@ -63,6 +63,7 @@ var Journey = (function () {
     scroll: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M7 4a2 2 0 0 0-2 2v2h4"/><path d="M7 4a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2"/><path d="M12 9h4.5M12 13h4.5"/>'
   };
   function icon(name, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[name] || ICON.compass) + '</svg>'; }
+  var LOGO = '<img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">';
 
   /* ---------- progress ---------- */
   function mods() {
@@ -182,7 +183,7 @@ var Journey = (function () {
         var u = window.Auth && Auth.enabled ? Auth.user() : null;
         var localPic = null; try { localPic = localStorage.getItem('imastery.avatar'); } catch (e) { }
         var localOk = typeof localPic === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(localPic) && localPic.length < 60000;
-        av.innerHTML = (window.Auth && Auth.avatarHtml ? Auth.avatarHtml(icon('compass')) : (localOk ? '<img src="' + esc(localPic) + '" alt="">' : '')) || icon('compass');
+        av.innerHTML = (window.Auth && Auth.avatarHtml ? Auth.avatarHtml(LOGO) : (localOk ? '<img src="' + esc(localPic) + '" alt="">' : '')) || LOGO;
         av.setAttribute('aria-label', u ? 'Your passport (' + (u.email || 'signed in') + ')' : 'Your passport');
       };
       if (window.Auth && Auth.on) Auth.on(function (k) { if (k === 'user') draw(); });
@@ -255,14 +256,14 @@ var Journey = (function () {
       document.querySelectorAll('.pp-main > section:not(#pHead):not(#pRoute), .pp-side').forEach(function (el) { el.hidden = guest; });
       if (guest) {
         document.getElementById('pRoute').hidden = true;
-        document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + icon('compass') + '</span></div>' +
+        document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + LOGO + '</span></div>' +
           '<div class="pp-who"><span class="kicker">Traveller\'s passport</span><b>Sign in to open your passport</b><span>Your stamps, route progress and profile photo are kept with your account and follow you to every device.</span>' +
           '<a class="btn pp-signin" href="login.html?next=passport.html">' + icon('compass') + ' Sign in</a></div>';
         return;
       }
       var hasPhoto = !!(window.Auth && Auth.avatarSrc && Auth.avatarSrc());
       var cam = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
-      document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + ((window.Auth && Auth.avatarHtml ? Auth.avatarHtml(icon('compass')) : '') || icon('compass')) + '</span>' +
+      document.getElementById('pHead').innerHTML = '<div class="pp-avwrap"><span class="pp-av" aria-hidden="true">' + ((window.Auth && Auth.avatarHtml ? Auth.avatarHtml(LOGO) : '') || LOGO) + '</span>' +
         (window.Auth && Auth.avatarSheet ? '<button type="button" class="pp-cam" id="pAvBtn" aria-label="' + (hasPhoto ? 'Change your profile picture' : 'Add a profile picture') + '">' + cam + '</button>' : '') + '</div>' +
         '<div class="pp-who"><span class="kicker">Traveller\'s passport</span><b>' + esc(who) + '</b><span>' + (u ? 'Your journey is synced to every device you sign in on.' : 'Progress is saved in this browser. Sign in to keep it on every device.') + '</span></div>' +
         '<div class="pp-nums"><div><b>' + got + '</b><span>stamps</span></div><div><b>' + s.places + '</b><span>places cleared</span></div><div><b>' + s.topics.toLocaleString('en-US') + '</b><span>landmarks</span></div></div>';
