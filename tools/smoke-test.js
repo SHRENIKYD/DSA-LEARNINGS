@@ -35,6 +35,8 @@ const server = http.createServer((req, res) => {
   const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   const pages = fs.readdirSync(site).filter((f) => f.endsWith('.html')).sort();
+  // A page with the header account button (#jav) must load auth.js, or a signed-in profile picture cannot show there.
+  for (const f of pages) { const h = fs.readFileSync(path.join(site, f), 'utf8'); if (h.includes('id="jav"') && !h.includes('assets/auth.js')) fail(f + ': has the account button but does not load assets/auth.js'); }
   if (!pages.includes('index.html')) fail('index.html is missing from ' + site);
 
   for (const width of [1280, 360]) {

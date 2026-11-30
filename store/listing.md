@@ -9,7 +9,7 @@ Interview Mastery: DSA & CS
 Learn DSA, system design & more by playing. 298 modules, works offline.
 
 ## Full description (max 4000)
-Interview Mastery turns interview prep into a game you want to open every day.
+Interview Mastery turns coding interview prep into a game you want to open every day. Practise data structures and algorithms (DSA), system design, SQL, Java, Python, JavaScript, C++, C# and behavioral questions, with every lesson available offline.
 
 Every concept starts with a real-world analogy, comes alive in a step-by-step visualizer, and ends with graded practice and interview questions. Then play mode keeps you coming back: earn XP, keep your streak, clear daily quests and beat the boss at the end of every level.
 
@@ -43,6 +43,9 @@ STUDY YOUR WAY
 • Quizzes with instant feedback, interview Q&A and practice arenas
 • "Watch it explained" lesson videos for over 2,200 topics, played only when you tap them
 • Light and dark themes, sound effects and haptics you can switch off
+
+WHO IT IS FOR
+Software engineers, computer science students and career switchers preparing for technical interviews, from your first DSA lessons to system design and tech lead rounds.
 
 SYNC ACROSS DEVICES
 Sign in with email or Google to sync progress between the app and the website. Or use everything without an account; your progress then stays on your phone.

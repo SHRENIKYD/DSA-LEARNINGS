@@ -551,7 +551,7 @@
     if (Reader.available()) h += '<div class="list"><div class="set">Read aloud<span class="muted">Tap 🔊 on any lesson or game</span></div><div class="set">Reading speed<span class="muted">' + (play.settings.tts.rate || 1) + '× · change it in the player</span></div></div>';
     h += '<div class="list"><div class="set">Interview Mastery v' + esc(window.IM_VERSION || '') + '<span class="muted">' + S.totals.doneItems + ' / ' + S.totals.items + ' items done</span></div>' + '<a class="set" href="privacy.html">Privacy policy<span class="muted">›</span></a><button class="set" type="button" id="dlData">Download my data<span class="muted">JSON</span></button><div id="dlOut" class="sm muted" role="status" aria-live="polite"></div>' + (u ? '<button class="set" type="button" id="signOut">Sign out</button><a class="set danger" href="#delete">Delete account<span class="muted">›</span></a>' : '') + '</div>';
     h += '<div class="list"><button class="set" type="button" id="checkUpdates">Check for updates<span class="muted">↗</span></button><p class="sm muted" id="updateStatus" role="status" aria-live="polite"></p></div>';
-    h += '<div class="list">' + (planOn() ? '<a class="set" href="#plan">Plan ›</a>' : '') + '<a class="set" href="#progress">Your progress ›</a><a class="set" href="#passport">Stamp passport ›</a><a class="set" href="#welcome">Meet Bit & replay the introduction ›</a></div>';
+    h += '<div class="list">' + (planOn() ? '<a class="set" href="#plan">Plan ›</a>' : '') + '<a class="set" href="#progress">Your progress ›</a><a class="set" href="#passport">Stamp passport ›</a><a class="set" href="#help">Help and FAQ ›</a><a class="set" href="#tour/0">Replay the quick tour ›</a><a class="set" href="#welcome">Meet Bit & replay the introduction ›</a></div>';
     page('me', h);
     var mb = $('#meAvBtn');
     if (mb) mb.addEventListener('click', function () { Auth.avatarSheet(function () { me(sub); }); });
@@ -724,6 +724,38 @@
     $('#beginJourney').addEventListener('click', function () { lsSet('imastery.welcomed', true); Sound.play('open'); location.hash = '#home'; });
   }
 
+  /* ---------- quick tour and help ---------- */
+  var TOUR = [
+    ['🎯', 'Pick your path', 'Tell us your goal, language and weekly hours and we highlight what to learn first. Nothing is hidden or removed. You can change your path any time in Me.'],
+    ['🗺️', 'Explore the world', 'The World tab groups 16 tracks into islands. Open a track to see its modules, 298 in all, from beginner to expert.'],
+    ['📖', 'One idea at a time', 'Each module starts with a real-world analogy, then a step-by-step visualizer, graded practice and interview questions with answers.'],
+    ['🎮', 'Play to keep the habit', 'Games, XP and a daily streak make practice stick. Tap Play for a quick round whenever you have a few minutes.'],
+    ['🏅', 'Track it, anywhere', 'Badges and your stamp passport show how far you have come. Lessons work offline and your progress stays on this phone. Questions? Open Me, then Help and FAQ.']
+  ];
+  function tourDone() { lsSet('imastery.toured', true); }
+  function tourView(n) {
+    n = Math.max(0, Math.min(TOUR.length - 1, Math.floor(+n) || 0));
+    var st = TOUR[n], last = n === TOUR.length - 1, dots = TOUR.map(function (x, i) { return '<i' + (i === n ? ' class="on"' : '') + '></i>'; }).join('');
+    page('home', '<div class="tour"><div class="tourdots" role="img" aria-label="Step ' + (n + 1) + ' of ' + TOUR.length + '">' + dots + '</div><span class="kick">Quick tour</span><div class="tour-ic" aria-hidden="true">' + st[0] + '</div><h1>' + esc(st[1]) + '</h1><p>' + esc(st[2]) + '</p>' +
+      '<button class="b3" type="button" id="tourNext">' + (last ? 'START LEARNING' : 'NEXT') + '</button>' + (n ? '<button class="b3 ghost" type="button" id="tourBack">BACK</button>' : '') + (last ? '' : '<button class="b3 ghost" type="button" id="tourSkip">SKIP THE TOUR</button>') + '</div>', { noTabs: true });
+    $('#tourNext').addEventListener('click', function () { Sound.play('tap'); if (last) { tourDone(); location.hash = '#home'; } else location.hash = '#tour/' + (n + 1); });
+    var b = $('#tourBack'); if (b) b.addEventListener('click', function () { location.hash = '#tour/' + (n - 1); });
+    var k = $('#tourSkip'); if (k) k.addEventListener('click', function () { tourDone(); location.hash = '#home'; });
+  }
+  var FAQ = [
+    ['How do I change my path?', 'Open Me and use the path switcher at the top, or tap the path chip on Home. Your progress is kept when you change it.'],
+    ['Does it work offline?', 'Lessons, visualizers, practice and games work without a connection. Lesson videos and checking for updates need the internet.'],
+    ['Is my progress saved?', 'Yes, on this phone. If Me offers sign-in, signing in also syncs your progress with the website and your other devices.'],
+    ['How do XP and streaks work?', 'Finishing lessons, practice and games earns XP. Do a little each day to keep your streak going.'],
+    ['Can the app read lessons aloud?', 'Where your phone supports it, tap the speaker button on a lesson or game to hear it.'],
+    ['Where are the interview questions?', 'Each module ends with interview questions and written answers, with runnable programs for many of them.'],
+    ['How do I get the latest version?', 'Updates arrive through Google Play. You can also tap Check for updates in Me.']
+  ];
+  function helpView() {
+    page('me', head('Help and FAQ', '#me') + '<div class="list faq">' + FAQ.map(function (q) { return '<details class="set faqi"><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>' +
+      '<div class="list"><a class="set" href="#tour/0">Replay the quick tour ›</a></div>');
+  }
+
   /* ---------- router ---------- */
   function route() {
     Reader.close();
@@ -732,6 +764,7 @@
     if (!S) refresh(true);
     if ((p[0] === 'home' || !p[0]) && navApi() && !Learn.pref().onboarded && !hasProgress()) return onboardView();
     if (p[0] !== 'onboard') ob = null;
+    if ((p[0] === 'home' || !p[0]) && !lsGet('imastery.toured', false)) { if (hasProgress()) tourDone(); else return tourView(0); }
     switch (p[0]) {
       case 'onboard': return onboardView();
       case 'map': return p[1] ? map(p[1]) : world();
@@ -744,6 +777,8 @@
       case 'today': return planOn() ? todayView() : home();
       case 'plan': return planOn() ? planScreen() : home();
       case 'welcome': return welcomeView();
+      case 'tour': return tourView(p[1]);
+      case 'help': return helpView();
       case 'module': return moduleView(p[1]);
       case 'arena': return arena(p[1], p[2]);
       case 'play': return playTab(p[1]);

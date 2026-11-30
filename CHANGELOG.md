@@ -4,6 +4,12 @@ From 1.10.1 each website release, whether it brings fixes or features, raises th
 
 From 1.7.0 the website and the mobile app have separate versions. This file is the website's: its version is `version` in `package.json`, it is shown in the home page footer, and the Pages workflow tags each new one as `web-vX.Y.Z` on `main`. The app's version is `appVersion` in `package.json`, with its own history in [CHANGELOG-APP.md](CHANGELOG-APP.md). Up to 1.6.1 both shared one version, tagged `vX.Y.Z`.
 
+## [1.10.53] — 2026-11-30 · Your profile picture on every page and tidier lesson headers
+
+### Fixed
+- **The Handbook and Watchtower pages now show your profile picture** in the top-right button. They did not load the sign-in code, so signed-in learners saw the logo there instead.
+- **The expand button on each lesson section now sits at the top right of the section title** on every section (lessons, riddle gate and interview tavern) and screen size, with a larger tap target. It no longer looks highlighted after a tap on a phone.
+
 ## [1.10.52] — 2026-11-30 · The app logo replaces the compass in the header and on the passport
 
 ### Changed
