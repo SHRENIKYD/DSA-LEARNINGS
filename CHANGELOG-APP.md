@@ -2,10 +2,14 @@
 
 From 1.11.1 each app release, whether it brings fixes or features, raises the last number: 1.11.1, 1.11.2, … up to 1.11.99. The release after 1.11.99 is 1.12.0, and the same pattern repeats. The patch number stops at 99 because the Android `versionCode` is MAJOR×10000 + MINOR×100 + PATCH, and a patch of 100 would give the same code as the next minor version, which Google Play rejects. The app's version is `appVersion` in `package.json`; it sets the Android `versionName` and `versionCode` (`1.7.0` → `10700`) and, through `node tools/version-sync.js`, the iOS project. The Android workflow tags each new one as `app-vX.Y.Z` on `main`, publishes a GitHub Release with the APK and bundle, and uploads it to Google Play. Up to 1.6.1 the app and website shared one version; that history is in [CHANGELOG.md](CHANGELOG.md).
 
-## [1.11.54] — 2026-11-30 · Tap outside to close the lessons menu
+## [1.11.55] — 2026-12-01 · Tap outside to close the lessons menu
 
 ### Fixed
 - **Tapping outside the lessons menu now closes it.** The page behind is dimmed while the menu is open, so the tap no longer selects text or opens the dictionary strip. Tapping the lesson you are already on also closes the menu.
+## [1.11.54] — 2026-12-01 · Lesson videos
+
+### Changed
+- 3 new lesson videos (2957 in the app now, counting per-language picks).
 
 ## [1.11.53] — 2026-11-30 · A quick tour, a Help section and tidier lesson headers
 
