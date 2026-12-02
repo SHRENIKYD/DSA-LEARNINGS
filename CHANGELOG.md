@@ -4,6 +4,11 @@ From 1.10.1 each website release, whether it brings fixes or features, raises th
 
 From 1.7.0 the website and the mobile app have separate versions. This file is the website's: its version is `version` in `package.json`, it is shown in the home page footer, and the Pages workflow tags each new one as `web-vX.Y.Z` on `main`. The app's version is `appVersion` in `package.json`, with its own history in [CHANGELOG-APP.md](CHANGELOG-APP.md). Up to 1.6.1 both shared one version, tagged `vX.Y.Z`.
 
+## [1.10.54] — 2026-11-30 · Tap outside to close the lessons menu
+
+### Fixed
+- **On phones, tapping outside the lessons menu now closes it.** The page behind is dimmed while the menu is open, so the tap no longer selects text or opens the dictionary strip. Tapping the lesson you are already on also closes the menu.
+
 ## [1.10.53] — 2026-11-30 · Your profile picture on every page and tidier lesson headers
 
 ### Fixed

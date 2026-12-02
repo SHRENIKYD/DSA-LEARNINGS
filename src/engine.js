@@ -947,12 +947,21 @@ var App = (function () {
     if (b) { b.setAttribute('aria-expanded', fold ? 'false' : 'true'); b.setAttribute('aria-label', fold ? 'Expand this section' : 'Collapse this section'); }
   }
   function openOnly(sec) { $$(FOLD, $('#main')).forEach(function (s) { setFold(s, s !== sec); }); }
-  function closeMenu() {
-    if (!$('#sidebar')) return;
-    $('#sidebar').classList.remove('open');
-    var mb = $('#menuBtn');
-    if (mb) mb.setAttribute('aria-expanded', 'false');
+  // On phones the places menu is a drawer. A dimmed layer covers the page behind it, so a tap outside closes the drawer instead of reaching the lesson text.
+  function menuScrim() {
+    var sc = $('#menuScrim');
+    if (!sc) { sc = document.createElement('div'); sc.id = 'menuScrim'; sc.className = 'menu-scrim'; sc.hidden = true; sc.addEventListener('click', function () { closeMenu(); var b = $('#menuBtn'); if (b) b.focus(); }); document.body.appendChild(sc); }
+    return sc;
   }
+  function setMenu(open) {
+    var sb = $('#sidebar');
+    if (!sb) return;
+    sb.classList.toggle('open', open);
+    var mb = $('#menuBtn');
+    if (mb) mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuScrim().hidden = !open;
+  }
+  function closeMenu() { setMenu(false); }
 
   /* ---------- common chrome ---------- */
   function chrome() {
@@ -976,14 +985,16 @@ var App = (function () {
     startAuth();
     if (window.Journey) Journey.bar();
     var mb = $('#menuBtn');
-    if (mb) mb.addEventListener('click', function () { var o = $('#sidebar').classList.toggle('open'); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { var s = $('#search') || $('#gsearch'); if (s) s.focus(); } });
+    if (mb) mb.addEventListener('click', function () { var o = !$('#sidebar').classList.contains('open'); setMenu(o); if (o) { var s = $('#search') || $('#gsearch'); if (s) s.focus(); } });
+    // A tap on a lesson link inside the drawer closes it, even when the link is the page you are already on.
+    if ($('#sidebar')) $('#sidebar').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) closeMenu(); });
     document.addEventListener('keydown', function (e) {
       var tag = (e.target.tagName || '').toLowerCase();
       if (e.key === 'Escape' && $('#sidebar') && $('#sidebar').classList.contains('open')) { closeMenu(); if (mb) mb.focus(); return; }
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
       if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
         var s = $('#search') || $('#gsearch');
-        if (s) { e.preventDefault(); if (mb && $('#sidebar') && getComputedStyle(mb).display !== 'none') { $('#sidebar').classList.add('open'); mb.setAttribute('aria-expanded', 'true'); } s.focus(); }
+        if (s) { e.preventDefault(); if (mb && $('#sidebar') && getComputedStyle(mb).display !== 'none') setMenu(true); s.focus(); }
       }
     });
     document.addEventListener('change', function (e) {

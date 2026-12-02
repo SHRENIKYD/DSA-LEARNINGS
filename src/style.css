@@ -348,9 +348,12 @@ details.ivans>summary{cursor:pointer;color:var(--accent-fg);font-weight:600;marg
 .route span{font-family:var(--f-mono);font-size:13px;padding:8px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--border2)}
 .route li+li::before{content:"";width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);margin-right:4px}
 
+/* The dimmed layer behind the phone drawer exists only on phones (see engine.js setMenu). */
+.menu-scrim{display:none}
 @media (max-width:860px){
   #sidebar{position:fixed;left:0;top:0;bottom:0;height:100vh;z-index:50;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.4)}
   #sidebar.open{transform:none}
+  .menu-scrim{display:block;position:fixed;inset:0;z-index:49;background:rgba(3,10,18,.55);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   #main{padding-top:22px}
 }
 @media print{#sidebar,.jbar,.viz-ctrl,.viz-tl{display:none}details{display:block}}
